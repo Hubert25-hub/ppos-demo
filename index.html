@@ -18,11 +18,16 @@ button{min-height:44px}
 img,svg{display:block}
 a{-webkit-tap-highlight-color:transparent}
 
-/* ---------- INTEGRATED NAV BAND : brand + anchors + direction switch ---------- */
-.brand-block{display:flex;flex-direction:column;gap:2px;min-width:0;flex:none}
-.logo-note{font-size:.72rem;font-weight:600;line-height:1.35;max-width:26ch}
-.nav-band{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;justify-content:space-between;min-width:0;flex:1}
-.nav-band .site-nav{flex-wrap:nowrap}
+/* ---------- HEADER : centered name + hamburger, panel below (Ong Global pattern) ---------- */
+.logo-note{font-size:.72rem;font-weight:600;line-height:1.35}
+.top-line{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px}
+.top-line .wordmark{justify-self:center;text-align:center;text-decoration:none;line-height:1.15}
+.burger{appearance:none;border:0;background:transparent;cursor:pointer;width:48px;height:48px;min-height:48px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;justify-self:end;font:inherit}
+.burger span{display:block;width:26px;height:3px;border-radius:2px;background:currentColor}
+.burger:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.menu-panel{text-align:center}
+.menu-panel[hidden]{display:none}
+.menu-panel .logo-note{margin:14px 0 0}
 .dir-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;flex:none}
 .dir-switch button{border:0;background:transparent;font:inherit;font-weight:800;font-size:.8rem;line-height:1;padding:10px 11px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap}
 .dir-switch button:focus-visible{outline:3px solid currentColor;outline-offset:1px}
@@ -34,11 +39,11 @@ a{-webkit-tap-highlight-color:transparent}
 /* ================= B · WARM PATH ================= */
 .dir-b{--cream:#FFF7EA;--card:#ffffff;--teal:#2A7F6F;--teal-d:#1E5F53;--amber:#E8A33D;--ink:#2E2A24;--muted:#6f675a;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
 .dir-b .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.dir-b .brand-row{padding:24px 20px 2px}
-.dir-b .brand-row .wordmark{font-size:1.28rem}
-.dir-b .floatbar{position:relative;margin:12px auto 0;max-width:1080px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(46,42,36,.12);padding:7px 10px;display:flex;align-items:center;gap:12px;width:calc(100% - 40px)}
-.dir-b .wordmark{font-weight:900;font-size:1.08rem;color:var(--teal-d);text-decoration:none;line-height:1.15}
-.dir-b .wordmark small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.dir-b .top-line{padding:24px 0 6px}
+.dir-b .wordmark{font-weight:900;font-size:clamp(1.4rem,5vw,1.85rem);color:var(--teal-d)}
+.dir-b .burger{color:var(--teal-d)}
+.dir-b .burger:hover{background:#EFF7F3}
+.dir-b .menu-panel{background:#fff;border-radius:24px;box-shadow:0 12px 32px rgba(46,42,36,.12);padding:16px;margin:8px 0 4px}
 .dir-b .pill-call{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 22px;display:inline-flex;align-items:center;gap:8px;min-height:48px;white-space:nowrap}
 .dir-b .pill-call:hover{background:var(--teal-d)}
 .dir-b section{padding:52px 0 8px}
@@ -121,11 +126,11 @@ a{-webkit-tap-highlight-color:transparent}
 /* ================= D · MODERN BENTO ================= */
 .dir-d{--bg:#E9EFE6;--ink:#17351F;--lime:#7FB069;--lime-d:#4C7A3F;--tile:#ffffff;--muted:#4d5c4f;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;padding:18px 0 0}
 .dir-d .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-.dir-d .brand-row{padding:2px 2px 12px}
-.dir-d .brand-row .wordmark{font-size:1.2rem}
-.dir-d .toprow{display:flex;align-items:center;gap:12px;background:var(--tile);border-radius:18px;padding:7px 10px;margin-bottom:14px;flex-wrap:nowrap}
-.dir-d .wordmark{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.15}
-.dir-d .wordmark small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-d);margin-top:3px}
+.dir-d .top-line{padding:4px 2px 14px}
+.dir-d .wordmark{font-weight:800;font-size:clamp(1.3rem,4.6vw,1.75rem);color:var(--ink)}
+.dir-d .burger{color:var(--ink)}
+.dir-d .burger:hover{background:#EFF5EA}
+.dir-d .menu-panel{background:var(--tile);border-radius:18px;padding:16px;margin-bottom:14px}
 .dir-d .call-btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
 .dir-d .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:14px}
 .dir-d .tile{background:var(--tile);border-radius:20px;padding:26px 24px}
@@ -189,10 +194,11 @@ a{-webkit-tap-highlight-color:transparent}
 .dir-e{--bg:#221C26;--card:#2E2733;--card2:#372E3D;--gold:#E3B23C;--cream:#F7EFE3;--soft:#CFC3B4;--muted:#A99C8C;background:var(--bg);color:var(--cream);font-family:Sora,system-ui,sans-serif}
 .dir-e .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
 .dir-e header{border-bottom:1px solid #453A4D}
-.dir-e .masthead{display:flex;justify-content:flex-start;align-items:center;gap:14px;padding:20px 20px 12px;max-width:1060px;margin:0 auto}
-.dir-e .navbar{max-width:1060px;margin:0 auto;padding:0 20px 16px}
-.dir-e .wordmark{font-weight:800;font-size:1.2rem;color:var(--cream);text-decoration:none;line-height:1.15}
-.dir-e .wordmark small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.dir-e .top-line{max-width:1060px;margin:0 auto;padding:22px 20px 6px}
+.dir-e .wordmark{font-weight:800;font-size:clamp(1.35rem,5vw,1.85rem);color:var(--cream)}
+.dir-e .burger{color:var(--gold)}
+.dir-e .burger:hover{background:#2E2733}
+.dir-e .menu-panel{max-width:1060px;margin:0 auto;padding:14px 20px 18px}
 .dir-e .mast-phone{background:var(--gold);color:#221C26;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;display:inline-block;min-height:48px}
 .dir-e section{padding:56px 0 10px}
 .dir-e .kicker{display:inline-block;background:#3D2F14;color:var(--gold);font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px}
@@ -280,13 +286,11 @@ a{-webkit-tap-highlight-color:transparent}
 /* ---------- Mobile pass (about 390px) ---------- */
 html,body{overflow-x:clip}
 @media(max-width:640px){
-  .dir-b .floatbar{flex-wrap:nowrap;justify-content:flex-start;text-align:left;border-radius:999px;padding:6px 8px;width:100%}
-  .dir-b .brand-row{padding:20px 2px 2px}
-  .dir-e .navbar{padding:0 16px 12px}
-  .dir-b .wordmark{font-size:1rem}
+  .dir-b .top-line{padding-top:20px}
   .dir-b .contact-card{padding:32px 18px}
   .dir-b .big-pill{font-size:clamp(1.15rem,6vw,1.3rem);padding:15px 24px}
-  .dir-e .masthead{padding:18px 16px}
+  .dir-e .top-line{padding:18px 16px 4px}
+  .dir-e .menu-panel{padding-left:16px;padding-right:16px}
   .dir-e section{padding:44px 0 8px}
   .dir-e .hero{padding:48px 0 12px}
 }
@@ -340,65 +344,39 @@ html,body{overflow-x:clip}
 .dir-e .photo-img{border:none;background:var(--card2)}
 .dir-e .photos-note{color:var(--muted)}
 
-/* ---------- In-page navigation + integrated direction switch (one band per direction, in its own style) ---------- */
+/* ---------- Hamburger panel : stacked anchors + direction switch, per direction style ---------- */
 .direction section[id],.direction .tile[id],#b-top,#d-top,#e-top{scroll-margin-top:28px}
-.site-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.site-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-/* B · Warm Path : soft pills + teal segmented switch inside the floating bar */
-.dir-b .floatbar{flex-wrap:nowrap}
+.site-nav{display:flex;flex-direction:column;gap:4px;text-align:left;margin-bottom:14px}
+.site-nav a{text-decoration:none;display:flex;align-items:center;min-height:48px;padding:10px 16px}
+/* B · Warm Path : soft rows + teal segmented switch */
 .dir-b .logo-note{color:var(--muted)}
-.dir-b .site-nav{justify-content:flex-start}
-.dir-b .site-nav a{font-weight:800;font-size:.88rem;color:var(--teal-d);padding:9px 13px;border-radius:999px}
+.dir-b .site-nav a{font-weight:800;font-size:.95rem;color:var(--teal-d);border-radius:14px}
 .dir-b .site-nav a:hover,.dir-b .site-nav a:focus-visible{background:#EFF7F3;color:var(--teal-d)}
 .dir-b .site-nav a:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
 .dir-b .dir-switch{background:#EFF7F3;border:1px solid #E9DCC0}
 .dir-b .dir-switch button{color:var(--teal-d)}
 .dir-b .dir-switch button:hover{background:#fff}
 .dir-b .dir-switch button[aria-pressed="true"]{background:var(--teal);color:#fff}
-/* D · Modern Bento : chips + dark segmented switch matching the header tile */
+/* D · Modern Bento : tinted rows + dark segmented switch */
 .dir-d .logo-note{color:var(--muted)}
-.dir-d .site-nav{justify-content:flex-start}
-.dir-d .site-nav a{font-weight:700;font-size:.88rem;color:var(--ink);background:#EFF5EA;padding:9px 13px;border-radius:999px}
+.dir-d .site-nav a{font-weight:700;font-size:.95rem;color:var(--ink);background:#EFF5EA;border-radius:12px}
 .dir-d .site-nav a:hover,.dir-d .site-nav a:focus-visible{background:var(--lime);color:#12260F}
 .dir-d .site-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 .dir-d .dir-switch{background:#EFF5EA;border:1px solid #DCEBD3}
 .dir-d .dir-switch button{color:var(--ink)}
 .dir-d .dir-switch button:hover{background:#fff}
 .dir-d .dir-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
-/* E · Warm Night : outlined pills + gold segmented switch on the dark masthead */
+/* E · Warm Night : outlined rows + gold segmented switch */
 .dir-e .logo-note{color:var(--muted)}
-.dir-e .site-nav{justify-content:flex-start}
-.dir-e .site-nav a{font-weight:600;font-size:.88rem;color:var(--cream);border:1px solid #55465F;padding:9px 13px;border-radius:999px}
+.dir-e .site-nav a{font-weight:600;font-size:.95rem;color:var(--cream);border:1px solid #55465F;border-radius:14px}
 .dir-e .site-nav a:hover,.dir-e .site-nav a:focus-visible{background:#3D2F14;border-color:var(--gold);color:var(--gold)}
 .dir-e .site-nav a:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .dir-e .dir-switch{background:#2E2733;border:1px solid #55465F}
 .dir-e .dir-switch button{color:var(--cream)}
 .dir-e .dir-switch button:hover{color:var(--gold)}
 .dir-e .dir-switch button[aria-pressed="true"]{background:var(--gold);color:#221C26}
-/* Tablet: tighten the slim bar so menu + switch always fit on ONE line */
-@media(max-width:1024px){
-  .site-nav{gap:4px}
-  .dir-b .site-nav a,.dir-d .site-nav a,.dir-e .site-nav a{padding:8px 10px;font-size:.84rem}
-  .dir-switch button{padding:8px 9px;font-size:.76rem}
-  .nav-band{overflow-x:auto;scrollbar-width:none}
-  .nav-band::-webkit-scrollbar{display:none}
-}
-@media(max-width:900px){
-  .dir-b .site-nav,.dir-d .site-nav,.dir-e .site-nav{justify-content:flex-start}
-  .nav-band{justify-content:flex-start}
-}
 @media(max-width:640px){
   .direction section[id],.direction .tile[id],#b-top,#d-top,#e-top{scroll-margin-top:20px}
-  /* One single slim scrolling band: anchors + switch scroll together, nothing is cut off */
-  .nav-band{flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start}
-  .nav-band::-webkit-scrollbar{display:none}
-  .nav-band .site-nav{flex-wrap:nowrap;width:auto;overflow:visible}
-  .nav-band .site-nav a{flex:none;min-height:44px}
-  .nav-band .dir-switch{flex:none}
-  .nav-band .dir-switch button{flex:none}
-  .brand-block{width:100%}
-  .dir-b .floatbar{justify-content:flex-start;text-align:left}
-  .dir-e .masthead{gap:10px}
 }
 </style>
 </head>
@@ -407,11 +385,15 @@ html,body{overflow-x:clip}
 <!-- ============ SAMPLE 1 · WARM PATH ============ -->
 <div class="direction dir-b active" id="dir-b">
   <div class="wrap">
-    <div class="brand-row">
-      <div class="brand-block"><a class="wordmark" href="#b-top">Peer Path Outreach Society<small>PPOS · Surrey, BC</small></a><span class="logo-note">Your logo will appear here once we receive it.</span></div>
+    <div class="top-line">
+      <span aria-hidden="true"></span>
+      <a class="wordmark" href="#b-top">Peer Path Outreach Society</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="b-panel" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="floatbar">
-      <div class="nav-band"><nav class="site-nav" aria-label="Page menu"><a href="#b-top">Home</a><a href="#b-who">Who we help</a><a href="#b-services">Services</a><a href="#b-story">Our story</a><a href="#b-team">Team</a><a href="#b-contact">Contact</a></nav><div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="true">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="false">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="false">3 · Night</button></div></div>
+    <div class="menu-panel" id="b-panel" hidden>
+      <nav class="site-nav" aria-label="Page menu"><a href="#b-top">Home</a><a href="#b-who">Who we help</a><a href="#b-services">Services</a><a href="#b-story">Our story</a><a href="#b-team">Team</a><a href="#b-contact">Contact</a></nav>
+      <div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="true">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="false">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="false">3 · Night</button></div>
+      <p class="logo-note">Your logo will appear here once we receive it.</p>
     </div>
   </div>
 
@@ -603,11 +585,15 @@ html,body{overflow-x:clip}
 <!-- ============ SAMPLE 2 · MODERN BENTO ============ -->
 <div class="direction dir-d" id="dir-d">
   <div class="wrap">
-    <div class="brand-row">
-      <div class="brand-block"><a class="wordmark" href="#d-top">Peer Path Outreach Society<small>PPOS · Surrey, BC</small></a><span class="logo-note">Your logo will appear here once we receive it.</span></div>
+    <div class="top-line">
+      <span aria-hidden="true"></span>
+      <a class="wordmark" href="#d-top">Peer Path Outreach Society</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="d-panel" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="toprow">
-      <div class="nav-band"><nav class="site-nav" aria-label="Page menu"><a href="#d-top">Home</a><a href="#d-who">Who we help</a><a href="#d-services">Services</a><a href="#d-story">Our story</a><a href="#d-team">Team</a><a href="#d-contact">Contact</a></nav><div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="false">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="true">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="false">3 · Night</button></div></div>
+    <div class="menu-panel" id="d-panel" hidden>
+      <nav class="site-nav" aria-label="Page menu"><a href="#d-top">Home</a><a href="#d-who">Who we help</a><a href="#d-services">Services</a><a href="#d-story">Our story</a><a href="#d-team">Team</a><a href="#d-contact">Contact</a></nav>
+      <div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="false">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="true">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="false">3 · Night</button></div>
+      <p class="logo-note">Your logo will appear here once we receive it.</p>
     </div>
     <div class="bento" id="d-top">
       <div class="tile dark span3">
@@ -711,11 +697,15 @@ html,body{overflow-x:clip}
 <!-- ============ SAMPLE 3 · WARM NIGHT ============ -->
 <div class="direction dir-e" id="dir-e">
   <header>
-    <div class="masthead">
-      <div class="brand-block"><a class="wordmark" href="#e-top">Peer Path Outreach Society<small>PPOS · Surrey, BC · Est. April 2026</small></a><span class="logo-note">Your logo will appear here once we receive it.</span></div>
+    <div class="top-line">
+      <span aria-hidden="true"></span>
+      <a class="wordmark" href="#e-top">Peer Path Outreach Society</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="e-panel" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="navbar">
-      <div class="nav-band"><nav class="site-nav" aria-label="Page menu"><a href="#e-top">Home</a><a href="#e-who">Who we help</a><a href="#e-services">Services</a><a href="#e-story">Our story</a><a href="#e-team">Team</a><a href="#e-contact">Contact</a></nav><div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="false">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="false">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="true">3 · Night</button></div></div>
+    <div class="menu-panel" id="e-panel" hidden>
+      <nav class="site-nav" aria-label="Page menu"><a href="#e-top">Home</a><a href="#e-who">Who we help</a><a href="#e-services">Services</a><a href="#e-story">Our story</a><a href="#e-team">Team</a><a href="#e-contact">Contact</a></nav>
+      <div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="false">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="false">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="true">3 · Night</button></div>
+      <p class="logo-note">Your logo will appear here once we receive it.</p>
     </div>
   </header>
   <section class="hero" id="e-top">
@@ -841,9 +831,39 @@ html,body{overflow-x:clip}
 
 <script>
 (function(){
+  /* Hamburger panels : burger toggles, link tap / outside tap / Esc closes */
+  var burgers = document.querySelectorAll('.burger');
+  function closePanel(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (panel) panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function closeAllPanels(){ burgers.forEach(closePanel); }
+  burgers.forEach(function(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeAllPanels();
+      if (!wasOpen && panel){
+        panel.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    if (panel){
+      panel.addEventListener('click', function(e){ e.stopPropagation(); });
+      panel.querySelectorAll('.site-nav a').forEach(function(a){
+        a.addEventListener('click', function(){ closePanel(btn); });
+      });
+    }
+  });
+  document.addEventListener('click', function(){ closeAllPanels(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAllPanels(); });
+
   var btns = document.querySelectorAll('.dir-switch button');
   var dirs = document.querySelectorAll('.direction');
   function show(id){
+    closeAllPanels();
     dirs.forEach(function(d){ d.classList.toggle('active', d.id === id); });
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-target') === id ? 'true' : 'false'); });
     window.scrollTo({top:0, behavior:'smooth'});

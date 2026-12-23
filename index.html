@@ -378,12 +378,36 @@ html,body{overflow-x:clip}
 @media(max-width:640px){
   .direction section[id],.direction .tile[id],#b-top,#d-top,#e-top{scroll-margin-top:20px}
 }
+
+/* ---------- Sticky header : name + burger stay at top while scrolling ---------- */
+html{scroll-padding-top:96px}
+.sticky-header{position:sticky;top:0;z-index:120}
+.sticky-header .menu-panel{max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain}
+/* B · Warm Path : solid cream bar */
+.dir-b .sticky-header{background:var(--cream);box-shadow:0 10px 24px rgba(46,42,36,.10);padding-bottom:6px}
+.dir-b .sticky-header .top-line{padding:16px 0 8px}
+/* D · Modern Bento : solid pale-green bar, top spacing moves inside the bar */
+.dir-d{padding-top:0}
+.dir-d .sticky-header{background:var(--bg);box-shadow:0 10px 24px rgba(23,53,31,.10);padding:10px 0 8px}
+.dir-d .sticky-header .top-line{padding:4px 2px 8px}
+.dir-d .sticky-header .menu-panel{margin-bottom:6px}
+/* E · Warm Night : solid dark bar (header element itself is the sticky container) */
+.dir-e header.sticky-header{background:var(--bg);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.dir-e .sticky-header .top-line{padding:16px 20px 10px}
+/* Anchor jumps clear the sticky bar (bar is about 84px tall) + a small gap */
+.direction section[id],.direction .tile[id],#b-top,#d-top,#e-top{scroll-margin-top:96px}
+@media(max-width:640px){
+  .dir-b .sticky-header .top-line{padding-top:14px}
+  .dir-e .sticky-header .top-line{padding:14px 16px 8px}
+  .direction section[id],.direction .tile[id],#b-top,#d-top,#e-top{scroll-margin-top:96px}
+}
 </style>
 </head>
 <body>
 
 <!-- ============ SAMPLE 1 · WARM PATH ============ -->
 <div class="direction dir-b active" id="dir-b">
+  <header class="sticky-header">
   <div class="wrap">
     <div class="top-line">
       <span aria-hidden="true"></span>
@@ -396,6 +420,7 @@ html,body{overflow-x:clip}
       <p class="logo-note">Your logo will appear here once we receive it.</p>
     </div>
   </div>
+  </header>
 
   <section class="hero" id="b-top">
     <div class="wrap">
@@ -584,6 +609,7 @@ html,body{overflow-x:clip}
 
 <!-- ============ SAMPLE 2 · MODERN BENTO ============ -->
 <div class="direction dir-d" id="dir-d">
+  <header class="sticky-header">
   <div class="wrap">
     <div class="top-line">
       <span aria-hidden="true"></span>
@@ -595,6 +621,9 @@ html,body{overflow-x:clip}
       <div class="dir-switch" role="group" aria-label="Choose a design direction"><button type="button" data-target="dir-b" aria-pressed="false">1 · Warm</button><button type="button" data-target="dir-d" aria-pressed="true">2 · Bento</button><button type="button" data-target="dir-e" aria-pressed="false">3 · Night</button></div>
       <p class="logo-note">Your logo will appear here once we receive it.</p>
     </div>
+  </div>
+  </header>
+  <div class="wrap">
     <div class="bento" id="d-top">
       <div class="tile dark span3">
         <span class="kicker">Surrey, British Columbia</span>
@@ -696,7 +725,7 @@ html,body{overflow-x:clip}
 
 <!-- ============ SAMPLE 3 · WARM NIGHT ============ -->
 <div class="direction dir-e" id="dir-e">
-  <header>
+  <header class="sticky-header">
     <div class="top-line">
       <span aria-hidden="true"></span>
       <a class="wordmark" href="#e-top">Peer Path Outreach Society</a>
@@ -862,13 +891,56 @@ html,body{overflow-x:clip}
 
   var btns = document.querySelectorAll('.dir-switch button');
   var dirs = document.querySelectorAll('.direction');
-  function show(id){
-    closeAllPanels();
+  /* Direction memory (same pattern as hubcreate.dev Face 1 · Face 2):
+     the chosen direction is saved and restored on the next visit. */
+  var DIR_KEY = 'ppos_demo_dir';
+  var DIR_IDS = ['dir-b', 'dir-d', 'dir-e'];
+  function saveDir(id){
+    try { localStorage.setItem(DIR_KEY, id); } catch (e) {}
+  }
+  function loadDir(){
+    try { return localStorage.getItem(DIR_KEY); } catch (e) { return null; }
+  }
+  function applyDir(id){
     dirs.forEach(function(d){ d.classList.toggle('active', d.id === id); });
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-target') === id ? 'true' : 'false'); });
+  }
+  function show(id){
+    if (DIR_IDS.indexOf(id) === -1) return;
+    closeAllPanels();
+    applyDir(id);
+    saveDir(id);
     window.scrollTo({top:0, behavior:'smooth'});
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-target')); }); });
+  /* On load: a section anchor in the URL wins (so anchor links never land
+     on a hidden direction), then the saved direction, then Warm Path. */
+  (function restoreDir(){
+    var initial = null;
+    var hashTarget = null;
+    if (window.location.hash && window.location.hash.length > 1){
+      try { hashTarget = document.getElementById(window.location.hash.slice(1)); } catch (e) { hashTarget = null; }
+      if (hashTarget){
+        var host = hashTarget.closest ? hashTarget.closest('.direction') : null;
+        if (host && DIR_IDS.indexOf(host.id) !== -1) initial = host.id;
+      }
+    }
+    if (!initial){
+      var saved = loadDir();
+      if (saved && DIR_IDS.indexOf(saved) !== -1) initial = saved;
+    }
+    if (initial && initial !== 'dir-b'){
+      applyDir(initial);
+      if (hashTarget){
+        /* The browser may have tried to jump while this direction was still
+           hidden; redo the jump now that it is visible (scroll-margin-top
+           keeps the title clear of the sticky bar). */
+        setTimeout(function(){ hashTarget.scrollIntoView(); }, 0);
+      }
+    } else if (initial === 'dir-b'){
+      applyDir('dir-b');
+    }
+  })();
   /* Animated impact counters */
   var counters = document.querySelectorAll('.counter');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

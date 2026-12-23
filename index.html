@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Démo PPOS · Peer Path Outreach Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Public+Sans:wght@400;500;700&family=Nunito:wght@400;600;700;800;900&family=Archivo:wght@500;700&family=Archivo+Black&family=Oswald:wght@500;600;700&family=Manrope:wght@400;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,sans-serif;background:#222;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:44px}
+img,svg{display:block}
+a{-webkit-tap-highlight-color:transparent}
+
+/* ---------- SWITCHER BAR ---------- */
+.switcher{position:sticky;top:0;z-index:100;background:#17181c;color:#f2f0ea;padding:10px 14px calc(10px + 0px);border-bottom:3px solid #ffc400}
+.switcher-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.switcher-label{font-size:.78rem;line-height:1.45;max-width:560px;color:#d8d5cc}
+.switcher-label strong{color:#fff;display:block;font-size:.85rem;letter-spacing:.02em}
+.switcher-btns{display:flex;gap:8px;flex-wrap:wrap}
+.switcher-btns button{border:2px solid #55565e;background:transparent;color:#e9e7e0;font:700 .82rem/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;min-width:44px}
+.switcher-btns button[aria-pressed="true"]{background:#ffc400;border-color:#ffc400;color:#17181c}
+.switcher-btns button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+.direction{display:none}
+.direction.active{display:block}
+
+
+/* ================= B · CHEMIN CHALEUREUX ================= */
+.dir-b{--cream:#FFF7EA;--card:#ffffff;--teal:#2A7F6F;--teal-d:#1E5F53;--amber:#E8A33D;--ink:#2E2A24;--muted:#6f675a;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+.dir-b .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.dir-b .floatbar{position:relative;margin:18px auto 0;max-width:1080px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(46,42,36,.12);padding:10px 12px 10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 40px)}
+.dir-b .wordmark{font-weight:900;font-size:1.08rem;color:var(--teal-d);text-decoration:none;line-height:1.15}
+.dir-b .wordmark small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.dir-b .pill-call{background:var(--teal);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 22px;display:inline-flex;align-items:center;gap:8px;min-height:48px;white-space:nowrap}
+.dir-b .pill-call:hover{background:var(--teal-d)}
+.dir-b section{padding:52px 0 8px}
+.dir-b .kicker{display:inline-block;background:#FDEBC8;color:#8a5c10;font-weight:900;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.dir-b h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;line-height:1.12;margin:0 0 16px;color:var(--teal-d)}
+.dir-b p{line-height:1.75;font-size:1.03rem;margin:0 0 1em}
+.dir-b .hero{text-align:center;padding:56px 0 10px}
+.dir-b .hero .place{font-weight:800;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px}
+.dir-b h1{font-size:clamp(2.3rem,7vw,4rem);font-weight:900;line-height:1.08;margin:0 auto 18px;max-width:16ch;color:var(--ink)}
+.dir-b h1 em{font-style:normal;color:var(--teal)}
+.dir-b .tagline{font-size:clamp(1.15rem,3.4vw,1.5rem);font-weight:700;color:var(--teal-d);max-width:36ch;margin:0 auto 28px;line-height:1.5}
+.dir-b .hero-areas{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dir-b .hero-areas span{background:#fff;border:2px solid #F3DFC0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.9rem}
+.dir-b .wave{display:block;width:100%;height:54px;margin-top:44px}
+.dir-b .card{background:var(--card);border-radius:28px;box-shadow:0 12px 32px rgba(46,42,36,.09);padding:30px 26px}
+.dir-b .welcome-card{border-top:8px solid var(--amber)}
+.dir-b .welcome-sign{margin-top:16px;font-weight:900;font-size:1.15rem;color:var(--teal-d)}
+.dir-b .welcome-sign span{display:block;font-weight:700;font-size:.88rem;color:var(--muted)}
+.dir-b .diff-grid{display:grid;gap:14px;margin-top:20px}
+@media(min-width:760px){.dir-b .diff-grid{grid-template-columns:1fr 1fr}}
+.dir-b .diff-item{background:#EFF7F3;border-radius:20px;padding:20px;display:flex;gap:14px;line-height:1.6;font-weight:600}
+.dir-b .diff-item .dot{flex:none;width:38px;height:38px;border-radius:50%;background:var(--amber);display:grid;place-items:center;color:#fff}
+.dir-b .svc-grid{display:grid;gap:16px}
+@media(min-width:760px){.dir-b .svc-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.dir-b .svc-grid{grid-template-columns:repeat(3,1fr)}}
+.dir-b .svc{background:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(46,42,36,.08)}
+.dir-b .svc .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.dir-b .svc h3{margin:0 0 8px;font-size:1.12rem;font-weight:900;line-height:1.3;color:var(--teal-d)}
+.dir-b .svc p{margin:0;font-size:.97rem;color:#454037}
+.dir-b .steps{display:grid;gap:12px;counter-reset:st}
+@media(min-width:760px){.dir-b .steps{grid-template-columns:1fr 1fr}}
+.dir-b .step{background:#fff;border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 6px 18px rgba(46,42,36,.06);line-height:1.55;font-weight:600}
+.dir-b .step .num{counter-increment:st;flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center}
+.dir-b .step .num::before{content:counter(st)}
+.dir-b .soft-note{background:#FDEBC8;border-radius:20px;padding:20px 22px;font-weight:700;line-height:1.6;margin-bottom:20px}
+.dir-b .team{display:grid;gap:14px}
+@media(min-width:760px){.dir-b .team{grid-template-columns:1fr 1fr}}
+.dir-b .member{background:#fff;border-radius:24px;padding:22px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 22px rgba(46,42,36,.07)}
+.dir-b .avatar{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#fff}
+.dir-b .member h3{margin:0;font-size:1.12rem;font-weight:900}
+.dir-b .member p{margin:3px 0 0;color:var(--muted);font-size:.92rem;font-weight:600}
+.dir-b .values{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.dir-b .values li{background:#fff;border-radius:999px;padding:11px 18px;font-weight:800;font-size:.93rem;box-shadow:0 4px 12px rgba(46,42,36,.06)}
+.dir-b .impact{display:grid;gap:14px}
+@media(min-width:760px){.dir-b .impact{grid-template-columns:repeat(3,1fr)}}
+.dir-b .slot{background:var(--teal);color:#fff;border-radius:24px;padding:28px 22px;text-align:center}
+.dir-b .slot .dash{font-size:3rem;font-weight:900;line-height:1}
+.dir-b .slot p{margin:8px 0 0;color:#DFF2EC;font-weight:700;font-size:.92rem}
+.dir-b .res-slots{display:grid;gap:12px}
+@media(min-width:760px){.dir-b .res-slots{grid-template-columns:repeat(3,1fr)}}
+.dir-b .res-slot{background:#fff;border:2px dashed var(--amber);border-radius:20px;padding:22px;text-align:center;font-weight:900;color:#8a5c10}
+.dir-b .contact-card{text-align:center;background:var(--teal-d);color:#fff;border-radius:32px;padding:38px 24px}
+.dir-b .contact-card h2{color:#fff}
+.dir-b .contact-card p{color:#DFF2EC}
+.dir-b .big-pill{display:inline-block;background:var(--amber);color:#2E2A24;font-weight:900;font-size:clamp(1.3rem,4.5vw,1.8rem);text-decoration:none;border-radius:999px;padding:16px 32px;margin:10px 0 16px;min-height:56px}
+.dir-b footer{padding:44px 0 50px;text-align:center;color:var(--muted);font-weight:600;line-height:1.7;font-size:.95rem}
+.dir-b footer strong{color:var(--ink)}
+
+
+/* ---------- New blocks: participants, audience, projects, counters ---------- */
+.sample-note{grid-column:1/-1;text-align:center;font-size:.82rem;font-weight:700;padding:12px 16px}
+.dir-b .sample-note{background:#FDEBC8;color:#8a5c10;border-radius:16px;box-shadow:0 6px 18px rgba(46,42,36,.06)}
+.participants{margin:22px 0}
+.participants h3{margin:0 0 8px}
+.participants p{margin:0 0 .6em}
+.participants .reassure{font-weight:700;margin-bottom:0}
+.dir-b .participants{background:#EFF7F3;border-radius:20px;padding:22px}
+.dir-b .participants h3{color:var(--teal-d);font-weight:900;font-size:1.15rem}
+.aud-strip{margin:0 0 22px}
+.aud-strip>strong{display:block;margin-bottom:10px}
+.aud-items{display:flex;flex-wrap:wrap;gap:8px}
+.aud-items span{padding:9px 14px;font-weight:700;font-size:.9rem;line-height:1.35}
+.dir-b .aud-strip>strong{color:var(--teal-d);font-weight:900}
+.dir-b .aud-items span{background:#fff;border:2px solid #F3DFC0;border-radius:999px;font-weight:800}
+.proj-list{list-style:none;padding:0;margin:0}
+.dir-b .proj-grid{display:grid;gap:12px}
+@media(min-width:760px){.dir-b .proj-grid{grid-template-columns:1fr 1fr}}
+.dir-b .proj-item{background:#fff;border-radius:18px;padding:16px 18px;font-weight:700;line-height:1.5;box-shadow:0 6px 18px rgba(46,42,36,.06)}
+
+/* ================= D · BENTO MODERNE ================= */
+.dir-d{--bg:#E9EFE6;--ink:#17351F;--lime:#7FB069;--lime-d:#4C7A3F;--tile:#ffffff;--muted:#4d5c4f;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;padding:18px 0 0}
+.dir-d .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.dir-d .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--tile);border-radius:18px;padding:14px 18px;margin-bottom:14px;flex-wrap:wrap}
+.dir-d .wordmark{font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;line-height:1.15}
+.dir-d .wordmark small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-d);margin-top:3px}
+.dir-d .call-btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.dir-d .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:14px}
+.dir-d .tile{background:var(--tile);border-radius:20px;padding:26px 24px}
+.dir-d .tile.dark{background:var(--ink);color:#EDF3EA}
+.dir-d .tile.lime{background:var(--lime);color:#12260F}
+.dir-d .span2{grid-column:span 2}.dir-d .span3{grid-column:span 3}.dir-d .span4{grid-column:span 4}
+@media(max-width:760px){.dir-d .span2,.dir-d .span3{grid-column:span 4}}
+.dir-d .kicker{display:inline-block;background:#DCEBD3;color:var(--lime-d);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.dir-d .tile.dark .kicker{background:#2A4A2E;color:#BFE3B2}
+.dir-d h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800;line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+.dir-d h2{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:800;line-height:1.15;margin:0 0 12px}
+.dir-d h3{font-size:1.05rem;font-weight:800;margin:0 0 7px;line-height:1.3}
+.dir-d p{line-height:1.65;font-size:.99rem;margin:0 0 .9em}
+.dir-d .tagline{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;line-height:1.45;max-width:32ch}
+.dir-d .tile.dark .tagline{color:#BFE3B2}
+.dir-d .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dir-d .areas span{background:#EFF5EA;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.88rem}
+.dir-d .tile.dark .areas span{background:#2A4A2E;color:#EDF3EA}
+.dir-d .big-call{display:inline-block;background:var(--lime);color:#12260F;font-weight:800;font-size:clamp(1.25rem,4vw,1.7rem);text-decoration:none;border-radius:14px;padding:14px 24px;margin-top:8px;min-height:54px}
+.dir-d .diff-list,.dir-d .proj-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dir-d .diff-list li,.dir-d .proj-list li{background:#EFF5EA;border-radius:14px;padding:14px 16px;line-height:1.55;font-weight:600;font-size:.96rem}
+.dir-d .svc-grid{display:grid;gap:14px}
+@media(min-width:760px){.dir-d .svc-grid{grid-template-columns:1fr 1fr}}
+.dir-d .svc{background:#EFF5EA;border-radius:16px;padding:20px}
+.dir-d .svc .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:#12260F;font-weight:800;margin-bottom:10px}
+.dir-d .svc p{margin:0;font-size:.95rem;color:#33473A}
+.dir-d .participants{background:#FFF6DE;border-radius:16px;padding:20px;margin-top:14px}
+.dir-d .participants h3{color:#7A5A00}
+.dir-d .aud-strip{margin-top:14px;background:#EFF5EA;border-radius:16px;padding:18px 20px}
+.dir-d .aud-strip>strong{color:var(--lime-d);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.dir-d .aud-items span{background:#fff;border-radius:999px}
+.dir-d .steps{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;gap:10px}
+.dir-d .steps li{counter-increment:st;display:flex;gap:12px;align-items:baseline;background:#EFF5EA;border-radius:14px;padding:13px 16px;font-weight:600;line-height:1.5}
+.dir-d .steps li::before{content:counter(st);background:var(--ink);color:#fff;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.85rem;font-weight:800;flex:none;transform:translateY(4px)}
+.dir-d .note{background:#DCEBD3;border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.55;margin-bottom:14px}
+.dir-d .team{display:grid;gap:12px}
+@media(min-width:760px){.dir-d .team{grid-template-columns:1fr 1fr}}
+.dir-d .member{background:#EFF5EA;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center}
+.dir-d .avatar{flex:none;width:52px;height:52px;border-radius:14px;background:var(--ink);color:#BFE3B2;display:grid;place-items:center;font-weight:800}
+.dir-d .member h3{margin:0}
+.dir-d .member p{margin:2px 0 0;color:var(--muted);font-size:.9rem;font-weight:600}
+.dir-d .values{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.dir-d .values li{background:#EFF5EA;border-radius:999px;padding:9px 15px;font-weight:700;font-size:.9rem}
+.dir-d .impact{display:grid;gap:12px}
+@media(min-width:760px){.dir-d .impact{grid-template-columns:repeat(3,1fr)}}
+.dir-d .slot{background:#2A4A2E;color:#fff;border-radius:16px;padding:24px 18px;text-align:center}
+.dir-d .slot .dash{font-size:2.7rem;font-weight:800;line-height:1;color:#BFE3B2}
+.dir-d .slot p{margin:8px 0 0;font-weight:700;font-size:.9rem;color:#DDEBD6}
+.dir-d .sample-note{background:#DCEBD3;color:var(--lime-d);border-radius:12px}
+.dir-d .res-slots{display:grid;gap:12px}
+@media(min-width:760px){.dir-d .res-slots{grid-template-columns:repeat(3,1fr)}}
+.dir-d .res-slot{border:2px dashed var(--lime-d);border-radius:14px;padding:20px;text-align:center;font-weight:800;color:var(--lime-d)}
+.dir-d .reach-tile{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dir-d .reach-tile h3{font-size:1.3rem;margin-bottom:10px}
+.dir-d .reach-tile .reach-hours{font-size:1.08rem;line-height:1.55;font-weight:700;margin:0 0 20px}
+.dir-d .reach-tile .big-call{margin-top:0;max-width:100%;white-space:nowrap}
+.dir-d footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-weight:600;line-height:1.7;font-size:.93rem}
+.dir-d footer strong{color:var(--ink)}
+
+/* ================= E · NUIT CHALEUREUSE ================= */
+.dir-e{--bg:#221C26;--card:#2E2733;--card2:#372E3D;--gold:#E3B23C;--cream:#F7EFE3;--soft:#CFC3B4;--muted:#A99C8C;background:var(--bg);color:var(--cream);font-family:Sora,system-ui,sans-serif}
+.dir-e .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.dir-e header{border-bottom:1px solid #453A4D}
+.dir-e .masthead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 20px;flex-wrap:wrap;max-width:1060px;margin:0 auto}
+.dir-e .wordmark{font-weight:800;font-size:1.2rem;color:var(--cream);text-decoration:none;line-height:1.15}
+.dir-e .wordmark small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.dir-e .mast-phone{background:var(--gold);color:#221C26;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;display:inline-block;min-height:48px}
+.dir-e section{padding:56px 0 10px}
+.dir-e .kicker{display:inline-block;background:#3D2F14;color:var(--gold);font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.dir-e h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;line-height:1.06;margin:0 0 18px}
+.dir-e h1 em{font-style:normal;color:var(--gold)}
+.dir-e h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;line-height:1.14;margin:0 0 16px}
+.dir-e h3{margin:0 0 8px;font-size:1.1rem;font-weight:700}
+.dir-e p{line-height:1.8;font-size:1.02rem;margin:0 0 1em;color:var(--soft)}
+.dir-e .hero{text-align:left;padding:64px 0 16px}
+.dir-e .hero .place{font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:16px}
+.dir-e .tagline{font-size:clamp(1.2rem,3.4vw,1.55rem);font-weight:600;color:var(--cream);max-width:36ch;line-height:1.5;margin-bottom:30px}
+.dir-e .pill-call{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#221C26;text-decoration:none;font-weight:800;border-radius:999px;padding:16px 30px;min-height:54px;font-size:1.05rem}
+.dir-e .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.dir-e .areas span{border:1px solid #55465F;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.9rem;color:var(--cream)}
+.dir-e .card{background:var(--card);border-radius:24px;padding:30px 26px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.dir-e .welcome-sign{margin-top:16px;font-weight:800;font-size:1.12rem;color:var(--cream)}
+.dir-e .welcome-sign span{display:block;font-weight:600;font-size:.88rem;color:var(--gold)}
+.dir-e .diff-grid{display:grid;gap:12px;margin-top:18px}
+@media(min-width:760px){.dir-e .diff-grid{grid-template-columns:1fr 1fr}}
+.dir-e .diff-item{background:var(--card2);border-radius:18px;padding:18px 20px;line-height:1.65;font-weight:500;color:var(--soft)}
+.dir-e .participants{background:#3D2F14;border:1px solid #6B5518;border-radius:20px;padding:22px 24px;margin-top:20px}
+.dir-e .participants h3{color:var(--gold)}
+.dir-e .participants p{color:#EFE3C2}
+.dir-e .aud-strip{margin-top:16px;background:var(--card);border-radius:20px;padding:20px 22px}
+.dir-e .aud-strip>strong{color:var(--gold);text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+.dir-e .aud-items span{border:1px solid #55465F;border-radius:999px;color:var(--cream)}
+.dir-e .svc-grid{display:grid;gap:14px}
+@media(min-width:760px){.dir-e .svc-grid{grid-template-columns:1fr 1fr}}
+.dir-e .svc{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.dir-e .svc .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--gold);color:#221C26;font-weight:800;margin-bottom:12px}
+.dir-e .svc p{margin:0;font-size:.96rem}
+.dir-e .proj-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+@media(min-width:760px){.dir-e .proj-list{grid-template-columns:1fr 1fr}}
+.dir-e .proj-list li{background:var(--card);border-radius:14px;padding:14px 18px;line-height:1.55;font-weight:500;color:var(--soft)}
+.dir-e .note{background:#3D2F14;border-radius:18px;padding:18px 22px;font-weight:600;line-height:1.65;color:#EFE3C2;margin-bottom:18px}
+.dir-e .steps{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;gap:10px}
+.dir-e .steps li{counter-increment:st;display:flex;gap:14px;align-items:baseline;background:var(--card);border-radius:14px;padding:15px 18px;line-height:1.55;font-weight:500;color:var(--soft)}
+.dir-e .steps li::before{content:counter(st);background:var(--gold);color:#221C26;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.88rem;flex:none;transform:translateY(5px)}
+.dir-e .team{display:grid;gap:12px}
+@media(min-width:760px){.dir-e .team{grid-template-columns:1fr 1fr}}
+.dir-e .member{background:var(--card);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.dir-e .avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#221C26;display:grid;place-items:center;font-weight:800;font-size:1.05rem}
+.dir-e .member h3{margin:0;color:var(--cream)}
+.dir-e .member p{margin:3px 0 0;font-size:.9rem}
+.dir-e .values{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+.dir-e .values li{background:var(--card);border-radius:999px;padding:10px 17px;font-weight:600;font-size:.92rem;color:var(--cream)}
+.dir-e .impact{display:grid;gap:12px}
+@media(min-width:760px){.dir-e .impact{grid-template-columns:repeat(3,1fr)}}
+.dir-e .slot{background:linear-gradient(160deg,#3A2C10,#2E2733);border:1px solid #6B5518;border-radius:20px;padding:28px 20px;text-align:center}
+.dir-e .slot .dash{font-size:2.9rem;font-weight:800;line-height:1;color:var(--gold)}
+.dir-e .slot p{margin:9px 0 0;font-weight:600;font-size:.92rem;color:var(--soft)}
+.dir-e .sample-note{background:#3D2F14;color:var(--gold);border-radius:12px}
+.dir-e .res-slots{display:grid;gap:12px}
+@media(min-width:760px){.dir-e .res-slots{grid-template-columns:repeat(3,1fr)}}
+.dir-e .res-slot{border:2px dashed #6B5518;border-radius:16px;padding:22px;text-align:center;font-weight:700;color:var(--gold)}
+.dir-e .contact-card{text-align:center;background:var(--card);border:1px solid #55465F;border-radius:28px;padding:40px 24px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.dir-e .contact-card p{color:var(--soft)}
+.dir-e footer{padding:44px 0 50px;text-align:center;color:var(--muted);font-weight:500;line-height:1.75;font-size:.94rem}
+.dir-e footer strong{color:var(--cream)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+
+/* ---------- Reserved slots: Photos + Testimonials (empty, awaiting PPOS content) ---------- */
+.photo-slots{display:grid;gap:12px}
+.testi-slots{display:grid;gap:12px}
+.photo-slot{display:grid;place-items:center;text-align:center;aspect-ratio:4/3;padding:18px;overflow-wrap:anywhere}
+.testi-slot p{margin:0}
+.testi-slot .qmark{line-height:1;display:block}
+@media(min-width:720px){.photo-slots{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.photo-slots{grid-template-columns:repeat(4,1fr)}.testi-slots{grid-template-columns:repeat(3,1fr)}}
+.dir-b .photo-slot{background:#fff;border:2px dashed var(--amber);border-radius:20px;font-weight:900;color:#8a5c10}
+.dir-b .testi-slot{background:#fff;border-radius:24px;box-shadow:0 8px 22px rgba(46,42,36,.07);padding:24px;color:var(--muted);font-weight:600;line-height:1.6}
+.dir-b .testi-slot .qmark{font-size:2.4rem;font-weight:900;color:var(--amber)}
+.dir-d .photo-slots{grid-template-columns:1fr}
+@media(min-width:760px){.dir-d .photo-slots{grid-template-columns:repeat(2,1fr)}.dir-d .testi-slots{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1020px){.dir-d .photo-slots{grid-template-columns:repeat(4,1fr)}}
+.dir-d .photo-slot{background:#EFF5EA;border:2px dashed var(--lime-d);border-radius:14px;font-weight:800;color:var(--lime-d)}
+.dir-d .testi-slot{background:#EFF5EA;border-radius:16px;padding:22px;color:var(--muted);font-weight:600;line-height:1.6}
+.dir-d .testi-slot .qmark{font-size:2.2rem;font-weight:800;color:var(--lime-d)}
+.dir-e .photo-slot{border:2px dashed #6B5518;border-radius:16px;color:var(--gold);font-weight:700;background:var(--card)}
+.dir-e .testi-slot{background:var(--card);border-radius:20px;padding:24px}
+.dir-e .testi-slot p{color:var(--soft)}
+.dir-e .testi-slot .qmark{font-size:2.4rem;font-weight:800;color:var(--gold)}
+
+/* ---------- Mobile pass (about 390px) ---------- */
+html,body{overflow-x:clip}
+@media(max-width:640px){
+  .switcher{padding:8px 10px}
+  .switcher-inner{gap:6px}
+  .switcher-label{font-size:0;line-height:1.3;max-width:none}
+  .switcher-label strong{font-size:.84rem}
+  .switcher-btns{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}
+  .switcher-btns::-webkit-scrollbar{display:none}
+  .switcher-btns button{flex:none;padding:9px 13px;font-size:.8rem}
+  .dir-b .floatbar{flex-wrap:wrap;justify-content:center;text-align:center;border-radius:24px;padding:12px 14px;width:100%}
+  .dir-b .wordmark{font-size:1rem}
+  .dir-b .contact-card{padding:32px 18px}
+  .dir-b .big-pill{font-size:clamp(1.15rem,6vw,1.3rem);padding:15px 24px}
+  .dir-e .masthead{padding:18px 16px}
+  .dir-e section{padding:44px 0 8px}
+  .dir-e .hero{padding:48px 0 12px}
+}
+@media(max-width:760px){
+  .dir-d .bento>*{grid-column:1/-1}
+  .dir-d .tile{padding:22px 18px}
+  .dir-d .big-call{font-size:1.1rem;padding:12px 18px}
+}
+
+/* ---------- Tablet fix (700–1024px): bento tiles stack, never overlap ---------- */
+.dir-d .tile,.dir-d .member,.dir-b .member,.dir-e .member{min-width:0}
+.dir-d .member>div,.dir-b .member>div,.dir-e .member>div{min-width:0}
+.dir-d .member h3,.dir-d .member p,.dir-b .member h3,.dir-b .member p,.dir-e .member h3,.dir-e .member p{overflow-wrap:break-word}
+@media(max-width:1024px){
+  .dir-d .bento>.tile{grid-column:1/-1}
+  .dir-d .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dir-d .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .dir-d .team,.dir-d .svc-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- Sample photos (placeholders, replaced by PPOS photos later) ---------- */
+.sample-photo{margin:0}
+.sample-photo img{width:100%;object-fit:cover}
+.sample-photo figcaption{font-size:.8rem;font-weight:700;padding:9px 14px;text-align:center}
+.photo-slot{margin:0}
+.photo-img{padding:0;overflow:hidden}
+.photo-img img{width:100%;height:100%;object-fit:cover}
+.photos-note{font-size:.85rem;font-weight:700;margin:12px 0 0;text-align:center}
+.dir-b .hero-photo{margin:36px auto 6px;max-width:900px;border-radius:28px;overflow:hidden;background:#F3DFC0;box-shadow:0 14px 34px rgba(46,42,36,.12)}
+.dir-b .hero-photo img{aspect-ratio:16/8}
+.dir-b .hero-photo figcaption{background:#fff;color:var(--muted)}
+.dir-b .story-photo{border-radius:20px;overflow:hidden;background:#F3DFC0;margin-bottom:20px}
+.dir-b .story-photo img{aspect-ratio:16/8}
+.dir-b .story-photo figcaption{background:#EFF7F3;color:var(--muted)}
+.dir-b .photo-img{border:none;background:#F3DFC0}
+.dir-b .photos-note{color:var(--muted)}
+.dir-d .photo-tile .sample-photo img{border-radius:14px;aspect-ratio:16/7}
+.dir-d .sample-photo figcaption{color:var(--muted);padding:9px 4px 0;text-align:left}
+.dir-d .story-photo{margin-bottom:14px}
+.dir-d .story-photo img{border-radius:14px;aspect-ratio:16/9}
+.dir-d .photo-img{border:none;background:#DCEBD3}
+.dir-d .photos-note{color:var(--muted);text-align:left}
+.dir-e .hero-photo{margin-top:36px;border-radius:24px;overflow:hidden;background:var(--card2);border:1px solid #55465F}
+.dir-e .hero-photo img{aspect-ratio:16/8}
+.dir-e .hero-photo figcaption{color:var(--muted)}
+.dir-e .story-photo{border-radius:18px;overflow:hidden;background:var(--card2);margin-bottom:20px}
+.dir-e .story-photo img{aspect-ratio:16/8}
+.dir-e .story-photo figcaption{color:var(--muted)}
+.dir-e .photo-img{border:none;background:var(--card2)}
+.dir-e .photos-note{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="switcher" role="region" aria-label="Design samples">
+  <div class="switcher-inner">
+    <p class="switcher-label"><strong>Peer Path Outreach Society · Website demo</strong>Three design directions to choose from. Your logo will appear here once we receive it.</p>
+    <div class="switcher-btns" role="group" aria-label="Choose a design direction">
+      <button type="button" data-target="dir-b" aria-pressed="true">1 · Chemin chaleureux</button>
+      <button type="button" data-target="dir-d" aria-pressed="false">2 · Bento moderne</button>
+      <button type="button" data-target="dir-e" aria-pressed="false">3 · Nuit chaleureuse</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SAMPLE 1 · CHEMIN CHALEUREUX ============ -->
+<div class="direction dir-b active" id="dir-b">
+  <div class="wrap">
+    <div class="floatbar">
+      <a class="wordmark" href="#b-top">Peer Path Outreach Society<small>PPOS · Surrey, BC</small></a>
+    </div>
+  </div>
+
+  <section class="hero" id="b-top">
+    <div class="wrap">
+      <p class="place">Surrey, British Columbia</p>
+      <h1>Peer Path <em>Outreach</em> Society</h1>
+      <p class="tagline">Your experience matters. Your voice matters. Your future matters.</p>
+      <a class="pill-call" href="tel:+16723773115" style="font-size:1.05rem;padding:16px 30px">Call us · 672-377-3115</a>
+      <div class="hero-areas"><span>Newton</span><span>Whalley</span><span>Surrey Central City</span><span>Fleetwood</span></div>
+      <figure class="sample-photo hero-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=70" alt="A group of friends standing together with their arms around each other, looking toward the sunset" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#2A7F6F" opacity="0.14"/></svg>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Welcome</span>
+      <h2>A welcome from Steve</h2>
+      <div class="card welcome-card">
+        <p>Welcome! My name is Steve Pelland, and I am proud to welcome you to Peer Path Outreach Society, a registered non-profit organization based in Surrey, British Columbia.</p>
+        <p>At Peer Path, we believe that lived experience is valuable expertise and that everyone has something meaningful to contribute. Our mission is to empower individuals with lived and living experience of mental health and substance use challenges through peer support training, mentorship, workforce development, and community outreach opportunities.</p>
+        <p>We are committed to creating pathways that turn lived experience into meaningful opportunities for personal growth, leadership, and employment while helping build more inclusive, compassionate, and recovery-oriented communities.</p>
+        <p>Together, we are working to reduce stigma, strengthen connections, and ensure that the voices and experiences of peers are recognized, respected, and valued.</p>
+        <p class="welcome-sign">Steve Pelland<span>Founder and Executive Director</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Who we help</span>
+      <h2>Support that meets you where you are</h2>
+      <p>Our Peer Support Workers support individuals experiencing homelessness, mental health and substance use challenges, and barriers to accessing health and community services. Through direct street outreach, we meet people where they are, offering practical assistance, harm reduction supplies, referrals, and connections to essential services.</p>
+      <p>The Society fosters a community where lived experience is recognized as valuable expertise and a foundation for meaningful participation and employment, and works to expand the integration of peer support within the broader health and social service system.</p>
+      <div class="diff-grid">
+        <div class="diff-item"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(0.92) translate(1,0)"/></svg></span><span>Lived and living experience is recognized as valuable expertise, not a barrier.</span></div>
+        <div class="diff-item"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M15.5 14.7c2.3.2 4.3 1.6 5 4.3"/></svg></span><span>Peer-to-peer connection: people with firsthand experience support others facing similar circumstances.</span></div>
+        <div class="diff-item"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span>Compassionate, non-judgmental support, harm reduction, and practical assistance that build trust.</span></div>
+        <div class="diff-item"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-5h6v5"/></svg></span><span>A dual focus: direct outreach in the community, and real pathways into peer support, leadership, and community roles.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Impact</span>
+      <h2>Growing, one connection at a time</h2>
+      <div class="impact">
+        <div class="slot"><div class="dash counter" data-count="120">120</div><p>People supported through outreach</p></div>
+        <div class="slot"><div class="dash counter" data-count="18">18</div><p>Peer support workers trained</p></div>
+        <div class="slot"><div class="dash counter" data-count="350">350</div><p>Harm reduction kits shared</p></div><div class="sample-note">Sample figures for the demo · real numbers to come from PPOS</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="participants"><h3>Who can participate</h3><p>Participation is open to individuals with lived and/or living experience of mental health challenges, substance use challenges, recovery, accessing community health and social services, or system involvement.</p><p class="reassure">Participation is based on self-identification and self-disclosure of lived or living experience. Medical documentation or proof of diagnosis is not required.</p></div>
+      <div class="aud-strip" role="note"><strong>Who this work reaches</strong><div class="aud-items"><span>Donors and funders</span><span>Peer support workers and soon-to-be peer support workers</span><span>Clients</span><span>Friends and family of those affected by homelessness and addiction</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Services</span>
+      <h2>What we do</h2>
+      <div class="svc-grid">
+        <article class="svc"><div class="ic" style="background:#2A7F6F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg></div><h3>Peer Mentorship and Leadership Development</h3><p>For people interested in a career in peer support work: building confidence and leadership skills through in-person training, including a 6-week peer support certification course, and ongoing support as they launch their careers.</p></article>
+        <article class="svc"><div class="ic" style="background:#E8A33D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></svg></div><h3>Peer Workforce Development</h3><p>Creating opportunities for employment and community involvement, supporting experiential learning and practicum opportunities, and helping individuals build skills and experience for peer support roles.</p></article>
+        <article class="svc"><div class="ic" style="background:#2A7F6F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-4.5-8-7.6-8-11a8 8 0 0 1 16 0c0 3.4-4 6.5-8 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>Street Outreach and Peer Support</h3><p>Direct, peer-led outreach to individuals experiencing homelessness, substance use, and mental health challenges. Compassionate, non-judgmental support that meets people where they are, building trust and connections with people who face barriers to traditional services.</p></article>
+        <article class="svc"><div class="ic" style="background:#E8A33D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6z"/><path d="M12 8v6M9 11h6"/></svg></div><h3>Harm Reduction and Overdose Prevention</h3><p>Distribution of naloxone kits and harm reduction supplies, information and resources to promote safer practices, and connections to harm reduction and overdose prevention services.</p></article>
+        <article class="svc"><div class="ic" style="background:#2A7F6F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5L13 13l-4.5 2.5L11 11z"/></svg></div><h3>Healthcare Navigation and Community Referrals</h3><p>Assisting individuals with accessing Opioid Agonist Treatment (OAT) clinics, referrals to healthcare, mental health, substance use, housing, and community support services, and help navigating resources and overcoming barriers to care.</p></article>
+        <article class="svc"><div class="ic" style="background:#E8A33D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h3>Community Engagement and Advocacy</h3><p>Participating in community initiatives, advisory groups, and collaborative projects; bringing lived and living experience perspectives into service planning and improvement; promoting awareness, reducing stigma, and advocating for inclusive, recovery-oriented services.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Projects</span>
+      <h2>Key projects and activities</h2>
+      <div class="proj-grid"><div class="proj-item">Peer support training and education</div><div class="proj-item">Certification preparation and workforce development</div><div class="proj-item">Peer leadership development</div><div class="proj-item">Mentorship and coaching</div><div class="proj-item">Community outreach initiatives</div><div class="proj-item">Advisory committees and working groups</div><div class="proj-item">Program planning, implementation, and evaluation</div><div class="proj-item">Peer engagement consultations</div><div class="proj-item">Public education and stigma reduction activities</div><div class="proj-item">Conferences, workshops, and learning events</div><div class="proj-item">Supervised practicum placements and experiential learning opportunities</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2>How support works</h2>
+      <div class="soft-note">There is no set process or timeline. Our work is person-centred, flexible, and based fully on the individual's needs: the steps below simply show how a connection usually grows.</div>
+      <div class="steps">
+        <div class="step"><span class="num"></span><span>Outreach and initial contact</span></div>
+        <div class="step"><span class="num"></span><span>Building rapport and understanding unique needs</span></div>
+        <div class="step"><span class="num"></span><span>Providing practical support</span></div>
+        <div class="step"><span class="num"></span><span>Ongoing connection and conversations</span></div>
+        <div class="step"><span class="num"></span><span>Support with accessing services</span></div>
+        <div class="step"><span class="num"></span><span>Training opportunities for those interested in becoming peer support workers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Our story</span>
+      <h2>How Peer Path began</h2>
+      <div class="card">
+        <figure class="sample-photo story-photo"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=70" alt="Volunteers loading boxes of supplies onto a truck during a community outreach day" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+        <p>Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.</p>
+        <p>Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.</p>
+        <p>Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.</p>
+        <p style="margin-bottom:0">Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">The team</span>
+      <h2>The people behind the path</h2>
+      <div class="team">
+        <div class="member"><div class="avatar" style="background:#2A7F6F">SP</div><div><h3>Steve Pelland</h3><p>Founder and Executive Director</p></div></div>
+        <div class="member"><div class="avatar" style="background:#E8A33D">MK</div><div><h3>Melita Konn</h3><p>Director</p></div></div>
+        <div class="member"><div class="avatar" style="background:#E8A33D">KW</div><div><h3>Kelly Woloshansky</h3><p>Director</p></div></div>
+        <div class="member"><div class="avatar" style="background:#2A7F6F">D+J</div><div><h3>David and Joseph</h3><p>Peer Support Workers · “Our Street Saints”</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Values</span>
+      <h2>What guides us</h2>
+      <ul class="values">
+        <li>Lived experience as expertise</li><li>Recovery-oriented practice</li><li>Inclusion and accessibility</li><li>Self-determination</li><li>Mutuality and connection</li><li>Respect, dignity, and cultural humility</li><li>Trauma-informed practice</li><li>Harm reduction principles</li><li>Equity and social justice</li>
+      </ul>
+    </div>
+  </section>
+
+    <section>
+    <div class="wrap">
+      <span class="kicker">Photos</span>
+      <h2>Our team in the community</h2>
+      <div class="photo-slots"><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=70" alt="A circle of people stacking their hands together in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="A small group of people talking and laughing together around a table" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=70" alt="Two hands reaching toward each other in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="A volunteer seen from behind at a community event" loading="lazy"></figure></div><p class="photos-note">Sample photos · yours will replace these</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Testimonials</span>
+      <h2>Testimonials</h2>
+      <div class="testi-slots"><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div></div>
+    </div>
+  </section>
+
+<section>
+    <div class="wrap">
+      <span class="kicker">Resources</span>
+      <h2>Resources</h2>
+      <p>Community resources and helpful links, provided by Peer Path Outreach Society.</p>
+      <div class="res-slots">
+        <div class="res-slot">Links to come</div>
+        <div class="res-slot">Links to come</div>
+        <div class="res-slot">Links to come</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:56px">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2>Talk to us</h2>
+        <p>Serving Newton, Whalley, Surrey Central City and Fleetwood.<br>Monday to Friday, 8:00 am to 4:30 pm.</p>
+        <a class="big-pill" href="tel:+16723773115">672-377-3115</a>
+        <p style="margin:0">Tap the number to call. We are glad to hear from you.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <strong>Peer Path Outreach Society</strong><br>
+      A registered non-profit society · Surrey, British Columbia<br>
+      <a href="tel:+16723773115" style="color:var(--teal-d);font-weight:800">672-377-3115</a> · Monday to Friday, 8:00 am to 4:30 pm
+    </div>
+  </footer>
+</div>
+
+<!-- ============ SAMPLE 2 · BENTO MODERNE ============ -->
+<div class="direction dir-d" id="dir-d">
+  <div class="wrap">
+    <div class="toprow">
+      <a class="wordmark" href="#d-top">Peer Path Outreach Society<small>PPOS · Surrey, BC</small></a>
+    </div>
+    <div class="bento" id="d-top">
+      <div class="tile dark span3">
+        <span class="kicker">Surrey, British Columbia</span>
+        <h1>Peer Path Outreach Society</h1>
+        <p class="tagline">Your experience matters. Your voice matters. Your future matters.</p>
+        <div class="areas"><span>Newton</span><span>Whalley</span><span>Surrey Central City</span><span>Fleetwood</span></div>
+      </div>
+      <div class="tile lime span1 reach-tile">
+        <h3>Reach us</h3>
+        <p class="reach-hours">Monday to Friday<br>8:00 am to 4:30 pm</p>
+        <a class="big-call" href="tel:+16723773115" style="background:#17351F;color:#fff;font-size:1.5rem;padding:18px 30px;border-radius:16px;line-height:1.2">672-377-3115</a>
+      </div>
+      <div class="tile span4 photo-tile">
+        <figure class="sample-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=70" alt="A group of friends standing together with their arms around each other, looking toward the sunset" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Welcome</span>
+        <h2>A welcome from Steve</h2>
+        <p>Welcome! My name is Steve Pelland, and I am proud to welcome you to Peer Path Outreach Society, a registered non-profit organization based in Surrey, British Columbia.</p><p>At Peer Path, we believe that lived experience is valuable expertise and that everyone has something meaningful to contribute. Our mission is to empower individuals with lived and living experience of mental health and substance use challenges through peer support training, mentorship, workforce development, and community outreach opportunities.</p><p>We are committed to creating pathways that turn lived experience into meaningful opportunities for personal growth, leadership, and employment while helping build more inclusive, compassionate, and recovery-oriented communities.</p><p>Together, we are working to reduce stigma, strengthen connections, and ensure that the voices and experiences of peers are recognized, respected, and valued.</p>
+        <p style="font-weight:800;margin:0">Steve Pelland<br><span style="color:var(--lime-d);font-size:.9rem">Founder and Executive Director</span></p>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">Who we help</span>
+        <h2>Support that meets you where you are</h2>
+        <p>Our Peer Support Workers support individuals experiencing homelessness, mental health and substance use challenges, and barriers to accessing health and community services. Through direct street outreach, we meet people where they are, offering practical assistance, harm reduction supplies, referrals, and connections to essential services.</p>
+        <p>The Society fosters a community where lived experience is recognized as valuable expertise and a foundation for meaningful participation and employment, and works to expand the integration of peer support within the broader health and social service system.</p>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">What makes us different</span>
+        <ul class="diff-list"><li>Lived and living experience is recognized as valuable expertise, not a barrier.</li><li>Peer-to-peer connection: people with firsthand experience support others facing similar circumstances.</li><li>Compassionate, non-judgmental support, harm reduction, and practical assistance that build trust.</li><li>A dual focus: direct outreach in the community, and real pathways into peer support, leadership, and community roles.</li></ul>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Impact</span>
+        <h2>Growing, one connection at a time</h2>
+        <div class="impact"><div class="slot"><div class="dash counter" data-count="120">120</div><p>People supported through outreach</p></div><div class="slot"><div class="dash counter" data-count="18">18</div><p>Peer support workers trained</p></div><div class="slot"><div class="dash counter" data-count="350">350</div><p>Harm reduction kits shared</p></div><div class="sample-note">Sample figures for the demo · real numbers to come from PPOS</div></div>
+      </div>
+      <div class="tile span4" style="background:transparent;padding:0">
+        <div class="participants"><h3>Who can participate</h3><p>Participation is open to individuals with lived and/or living experience of mental health challenges, substance use challenges, recovery, accessing community health and social services, or system involvement.</p><p class="reassure" style="font-weight:700">Participation is based on self-identification and self-disclosure of lived or living experience. Medical documentation or proof of diagnosis is not required.</p></div>
+        <div class="aud-strip"><strong>Who this work reaches</strong><div class="aud-items"><span>Donors and funders</span><span>Peer support workers and soon-to-be peer support workers</span><span>Clients</span><span>Friends and family of those affected by homelessness and addiction</span></div></div>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Services</span>
+        <h2>What we do</h2>
+        <div class="svc-grid"><article class="svc"><span class="n">1</span><h3>Peer Mentorship and Leadership Development</h3><p>For people interested in a career in peer support work: building confidence and leadership skills through in-person training, including a 6-week peer support certification course, and ongoing support as they launch their careers.</p></article><article class="svc"><span class="n">2</span><h3>Peer Workforce Development</h3><p>Creating opportunities for employment and community involvement, supporting experiential learning and practicum opportunities, and helping individuals build skills and experience for peer support roles.</p></article><article class="svc"><span class="n">3</span><h3>Street Outreach and Peer Support</h3><p>Direct, peer-led outreach to individuals experiencing homelessness, substance use, and mental health challenges. Compassionate, non-judgmental support that meets people where they are, building trust and connections with people who face barriers to traditional services.</p></article><article class="svc"><span class="n">4</span><h3>Harm Reduction and Overdose Prevention</h3><p>Distribution of naloxone kits and harm reduction supplies, information and resources to promote safer practices, and connections to harm reduction and overdose prevention services.</p></article><article class="svc"><span class="n">5</span><h3>Healthcare Navigation and Community Referrals</h3><p>Assisting individuals with accessing Opioid Agonist Treatment (OAT) clinics, referrals to healthcare, mental health, substance use, housing, and community support services, and help navigating resources and overcoming barriers to care.</p></article><article class="svc"><span class="n">6</span><h3>Community Engagement and Advocacy</h3><p>Participating in community initiatives, advisory groups, and collaborative projects; bringing lived and living experience perspectives into service planning and improvement; promoting awareness, reducing stigma, and advocating for inclusive, recovery-oriented services.</p></article></div>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Projects</span>
+        <h2>Key projects and activities</h2>
+        <ul class="proj-list"><li>Peer support training and education</li><li>Certification preparation and workforce development</li><li>Peer leadership development</li><li>Mentorship and coaching</li><li>Community outreach initiatives</li><li>Advisory committees and working groups</li><li>Program planning, implementation, and evaluation</li><li>Peer engagement consultations</li><li>Public education and stigma reduction activities</li><li>Conferences, workshops, and learning events</li><li>Supervised practicum placements and experiential learning opportunities</li></ul>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">How it works</span>
+        <h2>How support works</h2>
+        <div class="note">There is no set process or timeline. Our work is person-centred, flexible, and based fully on the individual's needs.</div>
+        <ol class="steps"><li>Outreach and initial contact</li><li>Building rapport and understanding unique needs</li><li>Providing practical support</li><li>Ongoing connection and conversations</li><li>Support with accessing services</li><li>Training opportunities for those interested in becoming peer support workers</li></ol>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">Our story</span>
+        <h2>How Peer Path began</h2>
+        <figure class="sample-photo story-photo"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=70" alt="Volunteers loading boxes of supplies onto a truck during a community outreach day" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+        <p>Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.</p><p>Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.</p><p>Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.</p><p>Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives.</p>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">The team</span>
+        <h2>The people behind the path</h2>
+        <div class="team"><div class="member"><div class="avatar">SP</div><div><h3>Steve Pelland</h3><p>Founder and Executive Director</p></div></div><div class="member"><div class="avatar">MK</div><div><h3>Melita Konn</h3><p>Director</p></div></div><div class="member"><div class="avatar">KW</div><div><h3>Kelly Woloshansky</h3><p>Director</p></div></div><div class="member"><div class="avatar">D+J</div><div><h3>David and Joseph</h3><p>Peer Support Workers · “Our Street Saints”</p></div></div></div>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">Values</span>
+        <h2>What guides us</h2>
+        <ul class="values"><li>Lived experience as expertise</li><li>Recovery-oriented practice</li><li>Inclusion and accessibility</li><li>Self-determination</li><li>Mutuality and connection</li><li>Respect, dignity, and cultural humility</li><li>Trauma-informed practice</li><li>Harm reduction principles</li><li>Equity and social justice</li></ul>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Photos</span>
+        <h2>Our team in the community</h2>
+        <div class="photo-slots"><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=70" alt="A circle of people stacking their hands together in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="A small group of people talking and laughing together around a table" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=70" alt="Two hands reaching toward each other in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="A volunteer seen from behind at a community event" loading="lazy"></figure></div><p class="photos-note">Sample photos · yours will replace these</p>
+      </div>
+      <div class="tile span4">
+        <span class="kicker">Testimonials</span>
+        <h2>Testimonials</h2>
+        <div class="testi-slots"><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div></div>
+      </div>
+      <div class="tile span2">
+        <span class="kicker">Resources</span>
+        <h2>Resources</h2>
+        <p>Community resources and helpful links, provided by Peer Path Outreach Society.</p>
+        <div class="res-slots"><div class="res-slot">Links to come</div><div class="res-slot">Links to come</div><div class="res-slot">Links to come</div></div>
+      </div>
+      <div class="tile dark span2">
+        <span class="kicker">Contact</span>
+        <h2>Talk to us</h2>
+        <p style="color:#DDEBD6">Serving Newton, Whalley, Surrey Central City and Fleetwood. Monday to Friday, 8:00 am to 4:30 pm.</p>
+        <a class="big-call" href="tel:+16723773115">672-377-3115</a>
+      </div>
+    </div>
+  </div>
+  <footer><div class="wrap"><strong>Peer Path Outreach Society</strong><br>A registered non-profit society · Surrey, British Columbia<br><a href="tel:+16723773115" style="color:var(--lime-d);font-weight:800">672-377-3115</a> · Monday to Friday, 8:00 am to 4:30 pm</div></footer>
+</div>
+
+<!-- ============ SAMPLE 3 · NUIT CHALEUREUSE ============ -->
+<div class="direction dir-e" id="dir-e">
+  <header>
+    <div class="masthead">
+      <a class="wordmark" href="#e-top">Peer Path Outreach Society<small>PPOS · Surrey, BC · Est. April 2026</small></a>
+    </div>
+  </header>
+  <section class="hero" id="e-top">
+    <div class="wrap">
+      <p class="place">Surrey, British Columbia</p>
+      <h1>Peer Path <em>Outreach</em> Society</h1>
+      <p class="tagline">Your experience matters. Your voice matters. Your future matters.</p>
+      <a class="pill-call" href="tel:+16723773115">Call us · 672-377-3115</a>
+      <div class="areas"><span>Newton</span><span>Whalley</span><span>Surrey Central City</span><span>Fleetwood</span></div>
+      <figure class="sample-photo hero-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=70" alt="A group of friends standing together with their arms around each other, looking toward the sunset" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Welcome</span>
+      <h2>A welcome from Steve</h2>
+      <div class="card"><p>Welcome! My name is Steve Pelland, and I am proud to welcome you to Peer Path Outreach Society, a registered non-profit organization based in Surrey, British Columbia.</p><p>At Peer Path, we believe that lived experience is valuable expertise and that everyone has something meaningful to contribute. Our mission is to empower individuals with lived and living experience of mental health and substance use challenges through peer support training, mentorship, workforce development, and community outreach opportunities.</p><p>We are committed to creating pathways that turn lived experience into meaningful opportunities for personal growth, leadership, and employment while helping build more inclusive, compassionate, and recovery-oriented communities.</p><p>Together, we are working to reduce stigma, strengthen connections, and ensure that the voices and experiences of peers are recognized, respected, and valued.</p><p class="welcome-sign">Steve Pelland<span>Founder and Executive Director</span></p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Who we help</span>
+      <h2>Support that meets you where you are</h2>
+      <p>Our Peer Support Workers support individuals experiencing homelessness, mental health and substance use challenges, and barriers to accessing health and community services. Through direct street outreach, we meet people where they are, offering practical assistance, harm reduction supplies, referrals, and connections to essential services.</p>
+      <p>The Society fosters a community where lived experience is recognized as valuable expertise and a foundation for meaningful participation and employment, and works to expand the integration of peer support within the broader health and social service system.</p>
+      <div class="diff-grid"><div class="diff-item">Lived and living experience is recognized as valuable expertise, not a barrier.</div><div class="diff-item">Peer-to-peer connection: people with firsthand experience support others facing similar circumstances.</div><div class="diff-item">Compassionate, non-judgmental support, harm reduction, and practical assistance that build trust.</div><div class="diff-item">A dual focus: direct outreach in the community, and real pathways into peer support, leadership, and community roles.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Impact</span>
+      <h2>Growing, one connection at a time</h2>
+      <div class="impact"><div class="slot"><div class="dash counter" data-count="120">120</div><p>People supported through outreach</p></div><div class="slot"><div class="dash counter" data-count="18">18</div><p>Peer support workers trained</p></div><div class="slot"><div class="dash counter" data-count="350">350</div><p>Harm reduction kits shared</p></div><div class="sample-note">Sample figures for the demo · real numbers to come from PPOS</div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="participants"><h3>Who can participate</h3><p>Participation is open to individuals with lived and/or living experience of mental health challenges, substance use challenges, recovery, accessing community health and social services, or system involvement.</p><p class="reassure" style="font-weight:700">Participation is based on self-identification and self-disclosure of lived or living experience. Medical documentation or proof of diagnosis is not required.</p></div>
+      <div class="aud-strip"><strong>Who this work reaches</strong><div class="aud-items"><span>Donors and funders</span><span>Peer support workers and soon-to-be peer support workers</span><span>Clients</span><span>Friends and family of those affected by homelessness and addiction</span></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Services</span>
+      <h2>What we do</h2>
+      <div class="svc-grid"><article class="svc"><span class="n">1</span><h3>Peer Mentorship and Leadership Development</h3><p>For people interested in a career in peer support work: building confidence and leadership skills through in-person training, including a 6-week peer support certification course, and ongoing support as they launch their careers.</p></article><article class="svc"><span class="n">2</span><h3>Peer Workforce Development</h3><p>Creating opportunities for employment and community involvement, supporting experiential learning and practicum opportunities, and helping individuals build skills and experience for peer support roles.</p></article><article class="svc"><span class="n">3</span><h3>Street Outreach and Peer Support</h3><p>Direct, peer-led outreach to individuals experiencing homelessness, substance use, and mental health challenges. Compassionate, non-judgmental support that meets people where they are, building trust and connections with people who face barriers to traditional services.</p></article><article class="svc"><span class="n">4</span><h3>Harm Reduction and Overdose Prevention</h3><p>Distribution of naloxone kits and harm reduction supplies, information and resources to promote safer practices, and connections to harm reduction and overdose prevention services.</p></article><article class="svc"><span class="n">5</span><h3>Healthcare Navigation and Community Referrals</h3><p>Assisting individuals with accessing Opioid Agonist Treatment (OAT) clinics, referrals to healthcare, mental health, substance use, housing, and community support services, and help navigating resources and overcoming barriers to care.</p></article><article class="svc"><span class="n">6</span><h3>Community Engagement and Advocacy</h3><p>Participating in community initiatives, advisory groups, and collaborative projects; bringing lived and living experience perspectives into service planning and improvement; promoting awareness, reducing stigma, and advocating for inclusive, recovery-oriented services.</p></article></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Projects</span>
+      <h2>Key projects and activities</h2>
+      <ul class="proj-list"><li>Peer support training and education</li><li>Certification preparation and workforce development</li><li>Peer leadership development</li><li>Mentorship and coaching</li><li>Community outreach initiatives</li><li>Advisory committees and working groups</li><li>Program planning, implementation, and evaluation</li><li>Peer engagement consultations</li><li>Public education and stigma reduction activities</li><li>Conferences, workshops, and learning events</li><li>Supervised practicum placements and experiential learning opportunities</li></ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">How it works</span>
+      <h2>How support works</h2>
+      <div class="note">There is no set process or timeline. Our work is person-centred, flexible, and based fully on the individual's needs: the steps below simply show how a connection usually grows.</div>
+      <ol class="steps"><li>Outreach and initial contact</li><li>Building rapport and understanding unique needs</li><li>Providing practical support</li><li>Ongoing connection and conversations</li><li>Support with accessing services</li><li>Training opportunities for those interested in becoming peer support workers</li></ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Our story</span>
+      <h2>How Peer Path began</h2>
+      <div class="card"><figure class="sample-photo story-photo"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=70" alt="Volunteers loading boxes of supplies onto a truck during a community outreach day" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure><p>Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.</p><p>Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.</p><p>Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.</p><p>Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">The team</span>
+      <h2>The people behind the path</h2>
+      <div class="team"><div class="member"><div class="avatar">SP</div><div><h3>Steve Pelland</h3><p>Founder and Executive Director</p></div></div><div class="member"><div class="avatar">MK</div><div><h3>Melita Konn</h3><p>Director</p></div></div><div class="member"><div class="avatar">KW</div><div><h3>Kelly Woloshansky</h3><p>Director</p></div></div><div class="member"><div class="avatar">D+J</div><div><h3>David and Joseph</h3><p>Peer Support Workers · “Our Street Saints”</p></div></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <span class="kicker">Values</span>
+      <h2>What guides us</h2>
+      <ul class="values"><li>Lived experience as expertise</li><li>Recovery-oriented practice</li><li>Inclusion and accessibility</li><li>Self-determination</li><li>Mutuality and connection</li><li>Respect, dignity, and cultural humility</li><li>Trauma-informed practice</li><li>Harm reduction principles</li><li>Equity and social justice</li></ul>
+    </div>
+  </section>
+    <section>
+    <div class="wrap">
+      <span class="kicker">Photos</span>
+      <h2>Our team in the community</h2>
+      <div class="photo-slots"><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=70" alt="A circle of people stacking their hands together in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="A small group of people talking and laughing together around a table" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=70" alt="Two hands reaching toward each other in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="A volunteer seen from behind at a community event" loading="lazy"></figure></div><p class="photos-note">Sample photos · yours will replace these</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Testimonials</span>
+      <h2>Testimonials</h2>
+      <div class="testi-slots"><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div><div class="testi-slot"><span class="qmark" aria-hidden="true">&ldquo;</span><p>Testimonial to come · PPOS is collecting them with permission</p></div></div>
+    </div>
+  </section>
+
+<section>
+    <div class="wrap">
+      <span class="kicker">Resources</span>
+      <h2>Resources</h2>
+      <p>Community resources and helpful links, provided by Peer Path Outreach Society.</p>
+      <div class="res-slots"><div class="res-slot">Links to come</div><div class="res-slot">Links to come</div><div class="res-slot">Links to come</div></div>
+    </div>
+  </section>
+  <section style="padding-bottom:56px">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2>Talk to us</h2>
+        <p>Serving Newton, Whalley, Surrey Central City and Fleetwood.<br>Monday to Friday, 8:00 am to 4:30 pm.</p>
+        <a class="pill-call" href="tel:+16723773115" style="font-size:clamp(1.25rem,4.5vw,1.7rem)">672-377-3115</a>
+        <p style="margin:14px 0 0">Tap the number to call. We are glad to hear from you.</p>
+      </div>
+    </div>
+  </section>
+  <footer><div class="wrap"><strong>Peer Path Outreach Society</strong><br>A registered non-profit society · Surrey, British Columbia<br><a href="tel:+16723773115" style="color:var(--gold);font-weight:700">672-377-3115</a> · Monday to Friday, 8:00 am to 4:30 pm</div></footer>
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.switcher-btns button');
+  var dirs = document.querySelectorAll('.direction');
+  function show(id){
+    dirs.forEach(function(d){ d.classList.toggle('active', d.id === id); });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-target') === id ? 'true' : 'false'); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-target')); }); });
+  /* Animated impact counters */
+  var counters = document.querySelectorAll('.counter');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if (reduceMotion){ el.textContent = target; return; }
+    var start = null, dur = 1400, done = false;
+    /* Safety net: whatever happens to the animation frames, the counter
+       always settles on the exact final value. */
+    var settle = setTimeout(function(){ done = true; el.textContent = target; }, dur + 600);
+    function tick(ts){
+      if (done) return;
+      if (!start) start = ts;
+      var t = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(tick);
+      else { done = true; clearTimeout(settle); el.textContent = target; }
+    }
+    el.textContent = 0;
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ animateCount(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.35});
+    counters.forEach(function(c){ io.observe(c); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+})();
+</script>
+</body>
+</html>

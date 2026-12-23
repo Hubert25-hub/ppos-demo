@@ -892,6 +892,8 @@ html{scroll-padding-top:96px}
      the chosen direction is saved and restored on the next visit. */
   var DIR_KEY = 'ppos_demo_dir';
   var DIR_IDS = ['dir-b', 'dir-d', 'dir-e'];
+  var DIR_URL = {'dir-b': 'warm', 'dir-d': 'bento', 'dir-e': 'night'};
+  var URL_DIR = {'warm': 'dir-b', 'bento': 'dir-d', 'night': 'dir-e'};
   function saveDir(id){
     try { localStorage.setItem(DIR_KEY, id); } catch (e) {}
   }
@@ -907,6 +909,10 @@ html{scroll-padding-top:96px}
     closeAllPanels();
     applyDir(id);
     saveDir(id);
+    /* The direction also lives in the address (?d=bento): a refresh keeps
+       the same URL, so the choice survives even where the browser's
+       storage is wiped between opens (in-app browsers). */
+    try { history.replaceState(null, '', '?d=' + DIR_URL[id] + (window.location.hash || '')); } catch (e) {}
     window.scrollTo({top:0, behavior:'smooth'});
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-target')); }); });
@@ -915,11 +921,16 @@ html{scroll-padding-top:96px}
   (function restoreDir(){
     var initial = null;
     var hashTarget = null;
+    /* The address wins first: ?d=warm|bento|night survives every refresh. */
+    try {
+      var param = new URLSearchParams(window.location.search).get('d');
+      if (param && URL_DIR[param]) initial = URL_DIR[param];
+    } catch (e) {}
     if (window.location.hash && window.location.hash.length > 1){
       try { hashTarget = document.getElementById(window.location.hash.slice(1)); } catch (e) { hashTarget = null; }
       if (hashTarget){
         var host = hashTarget.closest ? hashTarget.closest('.direction') : null;
-        if (host && DIR_IDS.indexOf(host.id) !== -1) initial = host.id;
+        if (!initial && host && DIR_IDS.indexOf(host.id) !== -1) initial = host.id;
       }
     }
     if (!initial){
@@ -928,7 +939,7 @@ html{scroll-padding-top:96px}
     }
     if (initial && initial !== 'dir-b'){
       applyDir(initial);
-      if (hashTarget){
+      if (hashTarget && hashTarget.closest && hashTarget.closest('.direction') && hashTarget.closest('.direction').id === initial){
         /* The browser may have tried to jump while this direction was still
            hidden; redo the jump now that it is visible (scroll-margin-top
            keeps the title clear of the sticky bar). */

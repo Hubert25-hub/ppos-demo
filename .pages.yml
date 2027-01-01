@@ -1,0 +1,69 @@
+# Pages CMS configuration for the Peer Path Outreach Society site.
+# Mel and Steve: sign in at pagescms.org with your GitHub account,
+# open this project, and edit the form. Saving updates the website.
+content:
+  - name: website-text
+    label: Website text · Bento version
+    type: file
+    path: content.json
+    format: json
+    operations: false
+    fields:
+      - { name: tagline, type: text, label: Tagline under the title }
+      - name: contact
+        type: object
+        label: Contact details
+        fields:
+          - { name: phone, type: string, label: Phone number (as shown) }
+          - { name: phoneHref, type: string, label: Phone number (dial format, e.g. +16047622056) }
+          - { name: email, type: string, label: Email address }
+          - { name: hoursShort1, type: string, label: Hours · days }
+          - { name: hoursShort2, type: string, label: Hours · times }
+          - { name: hoursLine, type: string, label: Hours · full line (footer) }
+          - { name: serving, type: text, label: Contact section intro }
+      - name: welcome
+        type: text
+        list: true
+        label: A welcome from Steve · paragraphs
+      - name: who
+        type: text
+        list: true
+        label: Who we help · paragraphs
+      - name: different
+        type: text
+        list: true
+        label: What makes us different · points
+      - name: participants
+        type: text
+        list: true
+        label: Who can participate · paragraphs
+      - name: services
+        type: object
+        list: true
+        label: What we do · services
+        fields:
+          - { name: title, type: string, label: Service title }
+          - { name: text, type: text, label: Service text }
+      - name: projects
+        type: string
+        list: true
+        label: Key projects and activities · items
+      - name: steps
+        type: string
+        list: true
+        label: How support works · steps
+      - name: story
+        type: text
+        list: true
+        label: Our story · paragraphs
+      - name: team
+        type: object
+        list: true
+        label: The team · members
+        fields:
+          - { name: name, type: string, label: Name }
+          - { name: role, type: string, label: Role }
+      - name: values
+        type: string
+        list: true
+        label: Values · items

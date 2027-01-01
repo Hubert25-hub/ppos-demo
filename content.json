@@ -19,53 +19,15 @@
     "Our Peer Support Workers walk alongside individuals experiencing homelessness, mental health and substance use challenges, and barriers to accessing care. Through direct street outreach, we offer practical assistance, harm reduction supplies, and connections to treatment, recovery, and community services. We respect each person's choices and recognize that everyone's journey toward wellness and recovery looks different.",
     "The Society fosters a community where lived experience is recognized as valuable expertise and a foundation for meaningful participation and employment, and works to expand the integration of peer support within the broader health and social service system."
   ],
-  "participants": [
-    "Participation is open to individuals with lived and/or living experience of mental health challenges, substance use challenges, recovery, accessing community health and social services, or system involvement.",
-    "Participation is based on self-identification and self-disclosure of lived or living experience. Medical documentation or proof of diagnosis is not required."
-  ],
-  "story": [
-    "Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.",
-    "Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.",
-    "Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.",
-    "Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives."
-  ],
   "different": [
     "Lived and living experience is recognized as valuable expertise, not a barrier.",
     "Peer-to-peer connection: people with firsthand experience support others facing similar circumstances.",
     "Compassionate, non-judgmental support that builds trust through harm reduction, practical assistance, and pathways to treatment and recovery.",
     "A dual focus: direct outreach in the community, and real pathways into peer support, leadership, and community roles."
   ],
-  "projects": [
-    "Peer support training and education",
-    "Certification preparation and workforce development",
-    "Peer leadership development",
-    "Mentorship and coaching",
-    "Community outreach initiatives",
-    "Advisory committees and working groups",
-    "Program planning, implementation, and evaluation",
-    "Peer engagement consultations",
-    "Public education and stigma reduction activities",
-    "Conferences, workshops, and learning events",
-    "Supervised practicum placements and experiential learning opportunities"
-  ],
-  "steps": [
-    "Outreach and initial contact",
-    "Building rapport and understanding unique needs",
-    "Providing practical support",
-    "Ongoing connection and conversations",
-    "Support with accessing services",
-    "Training opportunities for those interested in becoming peer support workers"
-  ],
-  "values": [
-    "Lived experience as expertise",
-    "Recovery-oriented practice and pathways to treatment",
-    "Inclusion and accessibility",
-    "Self-determination",
-    "Mutuality and connection",
-    "Respect, dignity, and cultural humility",
-    "Trauma-informed practice",
-    "Harm reduction principles",
-    "Equity and social justice"
+  "participants": [
+    "Participation is open to individuals with lived and/or living experience of mental health challenges, substance use challenges, recovery, accessing community health and social services, or system involvement.",
+    "Participation is based on self-identification and self-disclosure of lived or living experience. Medical documentation or proof of diagnosis is not required."
   ],
   "services": [
     {
@@ -93,6 +55,33 @@
       "text": "Participating in community initiatives, advisory groups, and collaborative projects; bringing lived and living experience perspectives into service planning and improvement; promoting awareness, reducing stigma, and advocating for inclusive, recovery-oriented services."
     }
   ],
+  "projects": [
+    "Peer support training and education",
+    "Certification preparation and workforce development",
+    "Peer leadership development",
+    "Mentorship and coaching",
+    "Community outreach initiatives",
+    "Advisory committees and working groups",
+    "Program planning, implementation, and evaluation",
+    "Peer engagement consultations",
+    "Public education and stigma reduction activities",
+    "Conferences, workshops, and learning events",
+    "Supervised practicum placements and experiential learning opportunities"
+  ],
+  "steps": [
+    "Outreach and initial contact",
+    "Building rapport and understanding unique needs",
+    "Providing practical support",
+    "Ongoing connection and conversations",
+    "Support with accessing services",
+    "Training opportunities for those interested in becoming peer support workers"
+  ],
+  "story": [
+    "Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.",
+    "Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.",
+    "Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.",
+    "Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives."
+  ],
   "team": [
     {
       "name": "Steve Pelland",
@@ -111,10 +100,21 @@
       "role": "Director"
     }
   ],
+  "values": [
+    "Lived experience as expertise",
+    "Recovery-oriented practice and pathways to treatment",
+    "Inclusion and accessibility",
+    "Self-determination",
+    "Mutuality and connection",
+    "Respect, dignity, and cultural humility",
+    "Trauma-informed practice",
+    "Harm reduction principles",
+    "Equity and social justice"
+  ],
   "testimonials": [
-    "Testimonial to come · PPOS is collecting them with permission",
-    "Testimonial to come · PPOS is collecting them with permission",
-    "Testimonial to come · PPOS is collecting them with permission"
+    "Testimonial to come · PPOS is collecting them",
+    "Testimonial to come · PPOS is collecting them",
+    "Testimonial to come · PPOS is collecting them"
   ],
   "resources": {
     "intro": "Community resources and helpful links, provided by Peer Path Outreach Society.",

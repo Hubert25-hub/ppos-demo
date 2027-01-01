@@ -67,3 +67,13 @@ content:
         type: string
         list: true
         label: Values · items
+      - name: testimonials
+        type: text
+        list: true
+        label: Testimonials · the three slots
+      - name: resources
+        type: object
+        label: Resources
+        fields:
+          - { name: intro, type: text, label: Intro line }
+          - { name: items, type: string, list: true, label: Resource slots }

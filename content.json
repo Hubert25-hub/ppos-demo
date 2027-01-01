@@ -110,5 +110,18 @@
       "name": "Mel Konn",
       "role": "Director"
     }
-  ]
+  ],
+  "testimonials": [
+    "Testimonial to come · PPOS is collecting them with permission",
+    "Testimonial to come · PPOS is collecting them with permission",
+    "Testimonial to come · PPOS is collecting them with permission"
+  ],
+  "resources": {
+    "intro": "Community resources and helpful links, provided by Peer Path Outreach Society.",
+    "items": [
+      "Links to come",
+      "Links to come",
+      "Links to come"
+    ]
+  }
 }

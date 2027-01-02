@@ -1,6 +1,9 @@
 # Pages CMS configuration for the Peer Path Outreach Society site.
 # Mel and Steve: sign in at pagescms.org with your GitHub account,
 # open this project, and edit the form. Saving updates the website.
+media:
+  input: images
+  output: images
 content:
   - name: website-text
     label: Website text · Bento version
@@ -77,3 +80,10 @@ content:
         fields:
           - { name: intro, type: text, label: Intro line }
           - { name: items, type: string, list: true, label: Resource slots }
+      - name: photos
+        type: object
+        label: Photos · tap a photo to replace it with an upload
+        fields:
+          - { name: hero, type: image, label: Main photo (top of the page) }
+          - { name: story, type: image, label: Our story photo }
+          - { name: gallery, type: image, list: true, label: Community photos (the row of four) }

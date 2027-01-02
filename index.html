@@ -543,7 +543,7 @@ html{scroll-padding-top:118px}
         <p style="margin:12px 0 0"><a href="mailto:peerpathoutreachsociety@gmail.com" data-mailto data-edit="contact.email" style="color:#17351F;font-weight:800;font-size:.92rem">peerpathoutreachsociety@gmail.com</a></p>
       </div>
       <div class="tile span4 photo-tile">
-        <figure class="sample-photo"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=70" alt="A group of friends standing together with their arms around each other, looking toward the sunset" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+        <figure class="sample-photo"><img data-edit-src="photos.hero" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=70" alt="A group of friends standing together with their arms around each other, looking toward the sunset" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
       </div>
       <div class="tile span4">
         <span class="kicker">Welcome</span>
@@ -589,7 +589,7 @@ html{scroll-padding-top:118px}
       <div class="tile span2" id="d-story">
         <span class="kicker">Our story</span>
         <h2>How Peer Path began</h2>
-        <figure class="sample-photo story-photo"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=70" alt="Volunteers loading boxes of supplies onto a truck during a community outreach day" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
+        <figure class="sample-photo story-photo"><img data-edit-src="photos.story" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=70" alt="Volunteers loading boxes of supplies onto a truck during a community outreach day" loading="lazy"><figcaption>Sample photo · yours will replace this</figcaption></figure>
         <p data-edit="story.0">Peer Path Outreach Society (PPOS) was founded in April 2026 by Steve Pelland, whose personal journey through incarceration, substance use, and recovery inspired a deep commitment to helping others facing similar challenges.</p><p data-edit="story.1">Drawing on his lived experience, along with training and expertise in leadership, mentorship, and facilitation, Steve envisioned an organization that would bring compassionate, peer-led support directly to people on the streets, particularly those who face barriers to accessing traditional services.</p><p data-edit="story.2">Through his strong community connections with Surrey's Community Action Team (CAT) organizations, Steve found partners who believed in his vision. Their support and funding helped bring PPOS to life as a registered non-profit society in April 2026.</p><p data-edit="story.3">Steve was joined by two peer support workers whom he had previously trained in peer support certification. What began as one person's journey of recovery has grown into a shared commitment to meeting people where they are, building trust, reducing barriers, and demonstrating the power of lived experience to transform lives.</p>
       </div>
       <div class="tile span2" id="d-team">
@@ -605,7 +605,7 @@ html{scroll-padding-top:118px}
       <div class="tile span4">
         <span class="kicker">Photos</span>
         <h2>Our team in the community</h2>
-        <div class="photo-slots"><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=70" alt="A circle of people stacking their hands together in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="A small group of people talking and laughing together around a table" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=70" alt="Two hands reaching toward each other in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="A volunteer seen from behind at a community event" loading="lazy"></figure></div><p class="photos-note">Sample photos · yours will replace these</p>
+        <div class="photo-slots"><figure class="photo-slot photo-img"><img data-edit-src="photos.gallery.0" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=70" alt="A circle of people stacking their hands together in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img data-edit-src="photos.gallery.1" src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="A small group of people talking and laughing together around a table" loading="lazy"></figure><figure class="photo-slot photo-img"><img data-edit-src="photos.gallery.2" src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=70" alt="Two hands reaching toward each other in a gesture of support" loading="lazy"></figure><figure class="photo-slot photo-img"><img data-edit-src="photos.gallery.3" src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=70" alt="A volunteer seen from behind at a community event" loading="lazy"></figure></div><p class="photos-note">Sample photos · yours will replace these</p>
       </div>
       <div class="tile span4">
         <span class="kicker">Testimonials</span>
@@ -733,6 +733,13 @@ html{scroll-padding-top:118px}
     root.querySelectorAll('[data-edit]').forEach(function(el){
       var v = get(el.getAttribute('data-edit'));
       if (typeof v === 'string') el.textContent = v;
+    });
+    root.querySelectorAll('[data-edit-src]').forEach(function(el){
+      var v = get(el.getAttribute('data-edit-src'));
+      if (typeof v === 'string' && v){
+        if (v.charAt(0) === '/' && v.charAt(1) !== '/') v = '.' + v;
+        el.setAttribute('src', v);
+      }
     });
     if (data.contact){
       root.querySelectorAll('[data-tel]').forEach(function(a){
